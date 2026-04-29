@@ -1,0 +1,27 @@
+# Build outputs
+target/
+flutter/build/
+flutter/.dart_tool/
+flutter/.flutter-plugins
+flutter/.flutter-plugins-dependencies
+flutter/.packages
+flutter/pubspec.lock
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Local secrets (NEVER commit signing keys)
+*.keystore
+*.jks
+*.p12
+key.properties
+android/key.properties
+
+# Generated bridge files
+flutter/lib/generated_bridge.*
+
+# Vendored deps that should be downloaded fresh
+vcpkg/

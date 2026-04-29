@@ -1,0 +1,43 @@
+name: FlashView - Build (Windows / Linux / Android)
+
+# This is the only "live" workflow in the FlashView fork.
+#
+# All upstream RustDesk auto-trigger workflows have been renamed with the
+# `.disabled` suffix so they don't auto-fire on every push, tag, or nightly
+# cron and burn through your GitHub Actions minutes.
+#
+# To produce binaries:
+#   1. Open this repo on github.com
+#   2. Click  Actions  →  "FlashView - Build (Windows / Linux / Android)"
+#   3. Click the  "Run workflow"  button (top-right) → keep defaults → "Run workflow"
+#   4. Wait 30-60 minutes. Refresh the page to see job progress.
+#   5. When it finishes, scroll to the bottom of the run page and download
+#      the artifacts under "Artifacts" — that's your installable EXE/APK/etc.
+#
+# What's built:
+#   - Windows x86_64        → flashview.exe + installer files
+#   - Linux x86_64          → AppImage / .deb
+#   - Android (multi-arch)  → app.apk
+#
+# What is NOT built (intentionally skipped):
+#   - macOS, iOS    (require paid Apple Developer account + signing certs)
+#   - Linux ARM     (rarely needed; can be added later)
+#   - Web build     (separate use case)
+#
+# Some jobs may show warnings about missing signing keys (ANDROID_SIGNING_KEY,
+# MACOS_P12_BASE64, SIGN_BASE_URL). That's expected — they're optional in this
+# fork. The Android APK will be unsigned-debug-style; install it via "Allow
+# unknown sources" on the device. The Windows EXE will be unsigned and may
+# trigger a Defender/SmartScreen warning the first time you run it.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build all platforms
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: "flashview-manual-build"
